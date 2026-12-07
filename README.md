@@ -2,7 +2,8 @@
 
 VS Code environment for Calibre Plugin Development.
 
-1. First set up your Calibre development environment and you have set the CALIBRE_DEVELOP_FROM environment variable. 
+1. First, set up your Calibre development environment and ensure you have set the CALIBRE_DEVELOP_FROM environment variable. 
+https://manual.calibre-ebook.com/develop.html
 2. Simply download and copy the .vscode folder and .env file into your plugin root folder 
 3. Launch VSCode and add your Plugin folder as a project, then click F5 or "Run>Start Debugging"
 4. Stop debugging and restart VSCode.
