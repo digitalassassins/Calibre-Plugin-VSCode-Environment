@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Calibre (debug)",
+      "type": "shell",
+      "command": "echo 'Starting Calibre'; python .vscode/setup_debug.py '${workspaceFolder}'; calibre-debug -s; calibre-customize -b '${workspaceFolder}'; $env:PLUGIN_DEBUG=1; calibre-debug -e .vscode/launch_calibre.py",
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": [
+          { "regexp": ".", "file": 1, "location": 2, "message": 3 }
+        ],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Starting Calibre",
+          "endsPattern": "DEBUGPY_READY"
+        }
+      }
+    },
+    {
+      "label": "Stop Calibre (debug)",
+      "type": "shell",
+      "command": "calibre-debug -s;"
+    }
+  ]
+}
