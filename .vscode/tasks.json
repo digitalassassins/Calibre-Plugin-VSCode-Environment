@@ -4,7 +4,7 @@
     {
       "label": "Start Calibre (debug)",
       "type": "shell",
-      "command": "echo 'Starting Calibre'; python .vscode/setup_debug.py '${workspaceFolder}'; calibre-debug -s; calibre-customize -b '${workspaceFolder}'; $env:PLUGIN_DEBUG=1; calibre-debug -e .vscode/launch_calibre.py",
+      "command": "echo 'Starting Calibre'; python .vscode/setup_debug.py '${workspaceFolder}'; calibre-customize -b '${workspaceFolder}'; $env:PLUGIN_DEBUG=1; calibre-debug -e .vscode/launch_calibre.py; Write-Host \"calibre exit code: $LASTEXITCODE\"; exit 0",
       "isBackground": true,
       "problemMatcher": {
         "pattern": [
@@ -20,7 +20,7 @@
     {
       "label": "Stop Calibre (debug)",
       "type": "shell",
-      "command": "calibre-debug -s;"
+      "command": "calibre-debug -s; taskkill /F /T /IM calibre-debug.exe /IM calibre-parallel.exe 2>$null; Start-Sleep -Seconds 3; exit 0"
     }
   ]
 }
